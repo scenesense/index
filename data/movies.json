@@ -3240,6 +3240,141 @@
         ],
         "lossless": false
       }
+    },
+    {
+      "id": "monsoon-2018",
+      "title": "Monsoon",
+      "year": 2018,
+      "runtimeMinutes": 102,
+      "runtimeSeconds": 6130,
+      "runtimeExact": "01:42:10",
+      "version": "Theatrical Cut",
+      "poster": "assets/posters/monsoon-2018.webp",
+      "description": "John survives the accident that killed his closest friend Sarah, but recovery leaves him trapped between grief and the life he was supposed to resume. A new relationship with co-worker Caitlyn forces him to confront the future he has been postponing and finally let Sarah go.",
+      "actors": [
+        "Austin Lyon",
+        "Katherine Hughes",
+        "Yvette Monreal",
+        "Eve Plumb",
+        "Scott Lowell"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "ratings": {
+        "writing": {
+          "storyQuality": 5,
+          "storyLogic": 3,
+          "development": 4,
+          "construction": 5,
+          "dialogue": 5
+        },
+        "character": {
+          "characterDepth": 5,
+          "drive": 4,
+          "consistency": 5,
+          "practicalIntelligence": 4,
+          "maturity": 2
+        },
+        "realism": {
+          "humanRealism": 4,
+          "realityGrounding": 4,
+          "practicalRealism": 3,
+          "technicalRealism": 4,
+          "physicalRealism": 1
+        },
+        "casting": {
+          "functionalFit": 5,
+          "roleFit": 5,
+          "aesthetics": 5,
+          "magnetism": 4,
+          "ensembleFit": 5
+        },
+        "performance": {
+          "characterization": 5,
+          "emotionalLife": 5,
+          "delivery": 5,
+          "physicalPerformance": 4,
+          "performanceControl": 3
+        },
+        "chemistry": {
+          "connection": 5,
+          "flow": 5,
+          "relationshipDepth": 5,
+          "relationshipGrowth": 5,
+          "relationshipCharge": 5
+        },
+        "direction": {
+          "staging": 5,
+          "actorDirection": 5,
+          "tone": 4,
+          "action": 2,
+          "directorialControl": 2
+        },
+        "editing": {
+          "pacing": 4,
+          "rhythm": 4,
+          "cutting": 3,
+          "clarity": 4,
+          "restraint": 4
+        },
+        "visuals": {
+          "photography": 3,
+          "imageDesign": 4,
+          "imageQuality": 3,
+          "visualEffects": 4,
+          "visualBeauty": 4
+        },
+        "world": {
+          "worldDepth": 5,
+          "place": 5,
+          "productionDesign": 5,
+          "effectsRealization": 4,
+          "designRestraint": 4
+        },
+        "sound": {
+          "soundQuality": 3,
+          "dialogue": 3,
+          "soundscape": 3,
+          "spatialSound": 3,
+          "mixing": 4
+        },
+        "music": {
+          "musicQuality": 2,
+          "execution": 3,
+          "musicalIdentity": 1,
+          "sceneFit": 3,
+          "scoreControl": 3
+        },
+        "creativity": {
+          "originality": 4,
+          "ingenuity": 5,
+          "ideaGrowth": 5,
+          "filmicInvention": 4,
+          "resourcefulness": 5
+        },
+        "morality": {
+          "humanValues": 4,
+          "relationshipEthics": 5,
+          "responsibility": 4,
+          "moralOpposition": 2,
+          "ethicalFraming": 2
+        },
+        "integrity": {
+          "independence": 5,
+          "viewerRespect": 5,
+          "restraint": 5,
+          "degradation": 1,
+          "cohesion": 4
+        }
+      },
+      "audio": {
+        "layouts": [
+          "5.1"
+        ],
+        "lossless": false
+      }
     }
   ]
 }
