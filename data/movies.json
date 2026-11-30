@@ -3481,6 +3481,143 @@
         ],
         "lossless": false
       }
+    },
+    {
+      "id": "win-a-date-with-tad-hamilton-2004",
+      "title": "Win a Date with Tad Hamilton",
+      "year": 2004,
+      "runtimeMinutes": 96,
+      "runtimeSeconds": 5768,
+      "runtimeExact": "01:36:08",
+      "version": "Theatrical Cut",
+      "poster": "assets/posters/win-a-date-with-tad-hamilton-2004.webp",
+      "description": "Small-town grocery clerk Rosalee wins a publicity contest for a date with movie star Tad Hamilton, and the actor unexpectedly keeps pursuing her afterward. Her best friend Pete, who has loved Rosalee quietly for years, must decide whether to keep waiting or finally make his feelings impossible to miss.",
+      "actors": [
+        "Kate Bosworth",
+        "Topher Grace",
+        "Josh Duhamel",
+        "Nathan Lane",
+        "Sean Hayes"
+      ],
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "ratings": {
+        "writing": {
+          "storyQuality": 3,
+          "storyLogic": 5,
+          "development": 4,
+          "construction": 4,
+          "dialogue": 4
+        },
+        "character": {
+          "characterDepth": 4,
+          "drive": 3,
+          "consistency": 3,
+          "practicalIntelligence": 3,
+          "maturity": 3
+        },
+        "realism": {
+          "humanRealism": 2,
+          "realityGrounding": 3,
+          "practicalRealism": 3,
+          "technicalRealism": 4,
+          "physicalRealism": 4
+        },
+        "casting": {
+          "functionalFit": 4,
+          "roleFit": 5,
+          "aesthetics": 5,
+          "magnetism": 4,
+          "ensembleFit": 4
+        },
+        "performance": {
+          "characterization": 4,
+          "emotionalLife": 3,
+          "delivery": 2,
+          "physicalPerformance": 4,
+          "performanceControl": 2
+        },
+        "chemistry": {
+          "connection": 3,
+          "flow": 3,
+          "relationshipDepth": 4,
+          "relationshipGrowth": 4,
+          "relationshipCharge": 2
+        },
+        "direction": {
+          "staging": 3,
+          "actorDirection": 3,
+          "tone": 5,
+          "action": 5,
+          "directorialControl": 3
+        },
+        "editing": {
+          "pacing": 4,
+          "rhythm": 3,
+          "cutting": 4,
+          "clarity": 5,
+          "restraint": 3
+        },
+        "visuals": {
+          "photography": 4,
+          "imageDesign": 5,
+          "imageQuality": 4,
+          "visualEffects": 4,
+          "visualBeauty": 4
+        },
+        "world": {
+          "worldDepth": 4,
+          "place": 4,
+          "productionDesign": 3,
+          "effectsRealization": 4,
+          "designRestraint": 3
+        },
+        "sound": {
+          "soundQuality": 3,
+          "dialogue": 4,
+          "soundscape": 4,
+          "spatialSound": 3,
+          "mixing": 4
+        },
+        "music": {
+          "musicQuality": 5,
+          "execution": 4,
+          "musicalIdentity": 4,
+          "sceneFit": 3,
+          "scoreControl": 3
+        },
+        "creativity": {
+          "originality": 2,
+          "ingenuity": 3,
+          "ideaGrowth": 2,
+          "filmicInvention": 3,
+          "resourcefulness": 4
+        },
+        "morality": {
+          "humanValues": 4,
+          "relationshipEthics": 5,
+          "responsibility": 4,
+          "moralOpposition": 5,
+          "ethicalFraming": 3
+        },
+        "integrity": {
+          "independence": 4,
+          "viewerRespect": 2,
+          "restraint": 3,
+          "degradation": 4,
+          "cohesion": 4
+        }
+      },
+      "tmdbId": 13476,
+      "audio": {
+        "layouts": [
+          "5.1"
+        ],
+        "lossless": true,
+        "quality": "24-bit"
+      }
     }
   ]
 }
