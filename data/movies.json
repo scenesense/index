@@ -516,13 +516,13 @@
       "ratings": {
         "writing": {
           "storyQuality": 4,
-          "storyLogic": 3,
-          "development": 3,
+          "storyLogic": 4,
+          "development": 4,
           "construction": 3,
           "dialogue": 4
         },
         "character": {
-          "characterDepth": 3,
+          "characterDepth": 4,
           "drive": 4,
           "consistency": 4,
           "practicalIntelligence": 3,
@@ -539,7 +539,7 @@
           "functionalFit": 4,
           "roleFit": 4,
           "aesthetics": 3,
-          "magnetism": 2,
+          "magnetism": 3,
           "ensembleFit": 3
         },
         "performance": {
@@ -558,7 +558,7 @@
         },
         "direction": {
           "staging": 3,
-          "actorDirection": 2,
+          "actorDirection": 3,
           "tone": 2,
           "action": 3,
           "directorialControl": 3
