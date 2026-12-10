@@ -3618,6 +3618,144 @@
         "lossless": true,
         "quality": "24-bit"
       }
+    },
+    {
+      "id": "youve-got-mail-1998",
+      "title": "You’ve Got Mail",
+      "year": 1998,
+      "runtimeMinutes": 119,
+      "runtimeSeconds": 7163,
+      "runtimeExact": "01:59:23",
+      "version": "Theatrical Cut",
+      "poster": "assets/posters/youve-got-mail-1998.webp",
+      "description": "Independent bookseller Kathleen Kelly and chain-store executive Joe Fox become enemies when his new megastore threatens her neighborhood shop. Neither realizes that they are also the anonymous email correspondents whose increasingly personal messages have become the most honest relationship in either life.",
+      "actors": [
+        "Meg Ryan",
+        "Tom Hanks",
+        "Greg Kinnear",
+        "Parker Posey",
+        "Heather Burns"
+      ],
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "ratings": {
+        "writing": {
+          "storyQuality": 2,
+          "storyLogic": 3,
+          "development": 3,
+          "construction": 4,
+          "dialogue": 4
+        },
+        "character": {
+          "characterDepth": 5,
+          "drive": 3,
+          "consistency": 2,
+          "practicalIntelligence": 2,
+          "maturity": 3
+        },
+        "realism": {
+          "humanRealism": 3,
+          "realityGrounding": 2,
+          "practicalRealism": 4,
+          "technicalRealism": 3,
+          "physicalRealism": 5
+        },
+        "casting": {
+          "functionalFit": 5,
+          "roleFit": 5,
+          "aesthetics": 3,
+          "magnetism": 2,
+          "ensembleFit": 3
+        },
+        "performance": {
+          "characterization": 4,
+          "emotionalLife": 4,
+          "delivery": 4,
+          "physicalPerformance": 4,
+          "performanceControl": 2
+        },
+        "chemistry": {
+          "connection": 3,
+          "flow": 3,
+          "relationshipDepth": 3,
+          "relationshipGrowth": 4,
+          "relationshipCharge": 2
+        },
+        "direction": {
+          "staging": 3,
+          "actorDirection": 3,
+          "tone": 4,
+          "action": 4,
+          "directorialControl": 3
+        },
+        "editing": {
+          "pacing": 4,
+          "rhythm": 3,
+          "cutting": 4,
+          "clarity": 4,
+          "restraint": 4
+        },
+        "visuals": {
+          "photography": 3,
+          "imageDesign": 3,
+          "imageQuality": 2,
+          "visualEffects": 5,
+          "visualBeauty": 3
+        },
+        "world": {
+          "worldDepth": 4,
+          "place": 4,
+          "productionDesign": 4,
+          "effectsRealization": 5,
+          "designRestraint": 3
+        },
+        "sound": {
+          "soundQuality": 3,
+          "dialogue": 3,
+          "soundscape": 4,
+          "spatialSound": 4,
+          "mixing": 4
+        },
+        "music": {
+          "musicQuality": 3,
+          "execution": 3,
+          "musicalIdentity": 2,
+          "sceneFit": 2,
+          "scoreControl": 2
+        },
+        "creativity": {
+          "originality": 5,
+          "ingenuity": 3,
+          "ideaGrowth": 3,
+          "filmicInvention": 4,
+          "resourcefulness": 4
+        },
+        "morality": {
+          "humanValues": 4,
+          "relationshipEthics": 2,
+          "responsibility": 3,
+          "moralOpposition": 5,
+          "ethicalFraming": 3
+        },
+        "integrity": {
+          "independence": 5,
+          "viewerRespect": 4,
+          "restraint": 4,
+          "degradation": 4,
+          "cohesion": 3
+        }
+      },
+      "tmdbId": 9489,
+      "audio": {
+        "layouts": [
+          "5.1"
+        ],
+        "lossless": true,
+        "quality": "24-bit"
+      }
     }
   ]
 }
