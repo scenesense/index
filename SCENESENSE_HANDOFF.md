@@ -23,6 +23,7 @@ Before every repository edit:
 5. Re-fetch the edited file after the commit when the change is important.
 6. For `data/movies.json`, preserve all newer ratings and fields. Never overwrite it from a stale local/chat copy.
 7. **Global visible-text rule: the ampersand character (U+0026) is forbidden everywhere the site can display text. Write `and` instead, including when importing or matching titles from external databases. Run `python scripts/validate-visible-ampersands.py` before committing content changes.**
+8. **Static reads are cached.** `data/series-catalogue.json`, `data/exact_runtimes_manifest.json` and `data/audio_manifest.json` are fetched through `window.ssStaticData()` in `index.html` under the version tag `window.SS_DATA_V`. Change one of those files and you bump `SS_DATA_V` in the same commit, otherwise visitors keep the cached copy for up to ten minutes. Files the browser writes (`data/movies.json`, `data/movies-additions-20260830.json`, series season and meta files) deliberately bypass that cache and never need a bump.
 
 The GitHub connector is the normal way to work on this repo. Do not tell the user the repository is inaccessible merely because one particular write route fails. Try the appropriate GitHub-native action instead.
 
@@ -144,6 +145,20 @@ It then sets:
 - rounded `runtimeMinutes`
 
 Therefore, changing only `runtimeMinutes` in a movie record may be undone on load. If an exact runtime is being corrected, inspect and update the runtime manifest too.
+
+### `data/series-catalogue.json`
+
+Generated. **Do not hand-edit.**
+
+`scripts/build-series-catalogue.py` merges `data/series/index.json` and the twenty-two `index-additions-*.json` batch files into this one file, in that order, first occurrence of an id wins, and stamps each series with whether its season files hold any saved rating. The site reads this single file at startup instead of twenty-three, which is what keeps the library count correct on the first paint.
+
+The batch files remain the historical record of each import; this file is the thing the browser loads. Regenerate it after changing any series index or batch file:
+
+```text
+python scripts/build-series-catalogue.py
+```
+
+CI runs `python scripts/build-series-catalogue.py --check` on every push. A series that is missing, added, reordered, or whose details changed **fails** the build. A stale `hasRatings` flag only **warns**, because it moves every time an episode is scored, and a series without the flag is hydrated anyway, so an out-of-date flag can never hide a score.
 
 ### `assets/posters/`
 

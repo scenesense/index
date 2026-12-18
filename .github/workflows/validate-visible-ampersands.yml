@@ -14,3 +14,5 @@ jobs:
         run: python scripts/validate-visible-ampersands.py
       - name: Require zero-padded TV episode numbers
         run: python scripts/validate-series-episode-numbers.py
+      - name: Keep the merged series catalogue in step with its sources
+        run: python scripts/build-series-catalogue.py --check

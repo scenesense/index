@@ -12,6 +12,10 @@ This generated file is the thing the site reads.
 Usage:
     python scripts/build-series-catalogue.py            write the merged file
     python scripts/build-series-catalogue.py --check    verify it matches sources
+
+--check separates two kinds of drift. Membership, order and source fields must
+match or the build fails. The hasRatings flag only warns, because it changes
+every time an episode is scored and should never redden the build on its own.
 """
 
 import json
@@ -130,6 +134,21 @@ def render(ordered):
     return (json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\r\n").encode("utf-8")
 
 
+def without_flags(entries):
+    """Copy of a series list with the hasRatings flag removed from every entry.
+
+    Comparing the two catalogues without this flag is what makes the check strict
+    about the things that break the page: a series that has gone missing, a new
+    one that was never merged, changed titles or season lists, or a reordered
+    library.
+    """
+    return [{key: value for key, value in entry.items() if key != "hasRatings"} for entry in entries]
+
+
+def flag_map(entries):
+    return {entry.get("id"): bool(entry.get("hasRatings")) for entry in entries}
+
+
 def main():
     check = "--check" in sys.argv[1:]
     sources, ordered, duplicates = build()
@@ -144,21 +163,49 @@ def main():
         )
         return 0
 
-    expected = render(ordered)
     if not OUTPUT.exists():
         print(f"SERIES CATALOGUE CHECK FAILED: {OUTPUT} does not exist.")
         return 1
+
     actual = OUTPUT.read_bytes()
-    if actual != expected:
+    try:
+        committed = json.loads(actual.decode("utf-8")).get("series")
+        if not isinstance(committed, list):
+            raise ValueError("'series' is not an array")
+    except Exception as exc:
+        print(f"SERIES CATALOGUE CHECK FAILED: {OUTPUT} is not readable: {exc}")
+        return 1
+
+    # Hard check: everything except the rating flag.
+    if render(without_flags(committed)) != render(without_flags(ordered)):
         print(
             "SERIES CATALOGUE CHECK FAILED: the committed catalogue no longer matches "
-            "index.json plus the batch addition files plus the saved ratings in the "
-            "season files.\n"
+            "index.json plus the batch addition files.\n"
+            "A series has been added, removed, reordered, or its details changed without "
+            "rebuilding the catalogue the site reads.\n"
             "Run: python scripts/build-series-catalogue.py\n"
-            f"  committed: {len(actual)} bytes   expected: {len(expected)} bytes"
+            f"  committed entries: {len(committed)}   sources: {len(ordered)}"
         )
         return 1
+
+    # Soft check: the rating flag drifts whenever an episode is scored.
+    committed_flags, expected_flags = flag_map(committed), flag_map(ordered)
+    stale = [series_id for series_id in expected_flags if committed_flags.get(series_id) != expected_flags[series_id]]
     rated = sum(1 for entry in ordered if entry["hasRatings"])
+    if stale:
+        preview = ", ".join(stale[:8]) + (", ..." if len(stale) > 8 else "")
+        print(
+            f"::warning title=Series catalogue::hasRatings is stale for {len(stale)} "
+            f"series ({preview}). Scores still display; run "
+            "python scripts/build-series-catalogue.py to refresh the flag."
+        )
+        print(
+            "SERIES CATALOGUE CHECK PASSED: "
+            f"{OUTPUT} matches {len(sources)} sources for series, order and details; "
+            f"{len(stale)} hasRatings flag(s) are out of date and {rated} series have saved ratings."
+        )
+        return 0
+
     print(
         "SERIES CATALOGUE CHECK PASSED: "
         f"{OUTPUT} matches {len(sources)} sources, {len(ordered)} unique series, "
