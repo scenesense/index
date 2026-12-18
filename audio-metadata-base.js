@@ -189,9 +189,8 @@ if(typeof tvFormatBadge==="function"){
   }
 
   try{
-    const response=await fetch(`data/audio_manifest.json?v=${Date.now()}`,{cache:"no-store"});
-    if(!response.ok) throw new Error(`Could not load movie audio metadata (${response.status}).`);
-    const payload=await response.json();
+    // Reuses the request started by movie-audio-bootstrap.js rather than fetching again.
+    const payload=await window.ssStaticData("data/audio_manifest.json");
     const movieAudio=new Map((payload.movies||[]).map(entry=>[entry.id,entry.audio]));
 
     // The media filename is authoritative here: the scan incorrectly reported Source Code as 7.1.

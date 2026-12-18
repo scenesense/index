@@ -74,16 +74,18 @@ function runtimeText(movie){
 
 async function loadData(){
   const stamp = Date.now();
-  const [movieResponse, runtimeResponse, supplementalResponse] = await Promise.all([
+  // movies.json and the supplemental movie file are touched by scoring and by content
+  // edits, so they stay uncached and always read fresh. The runtime manifest changes
+  // only when the repository changes, so it is cached under the shared data version.
+  const [movieResponse, runtimeManifestLoaded, supplementalResponse] = await Promise.all([
     fetch(`data/movies.json?v=${stamp}`, {cache:"no-store"}),
-    fetch(`data/exact_runtimes_manifest.json?v=${stamp}`, {cache:"no-store"}),
+    window.ssStaticData("data/exact_runtimes_manifest.json"),
     fetch(`data/movies-additions-20260830.json?v=${stamp}`, {cache:"no-store"})
   ]);
   if(!movieResponse.ok) throw new Error(`Could not load movie data (${movieResponse.status})`);
-  if(!runtimeResponse.ok) throw new Error(`Could not load exact runtimes (${runtimeResponse.status})`);
   if(!supplementalResponse.ok) throw new Error(`Could not load supplemental movies (${supplementalResponse.status})`);
   data = await movieResponse.json();
-  runtimeManifest = await runtimeResponse.json();
+  runtimeManifest = runtimeManifestLoaded;
   const supplementalPayload = await supplementalResponse.json();
   supplementalMovies = supplementalPayload.movies || [];
   mergeSupplementalMovies(data);

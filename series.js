@@ -260,9 +260,9 @@ function setLibraryStatus(movieCount,seriesCount){
 }
 
 async function loadSeriesCatalog(){
-  const response=await fetch(`data/series/index.json?v=${Date.now()}`,{cache:"no-store"});
-  if(!response.ok) throw new Error(`Could not load series data (${response.status})`);
-  const payload=await response.json();
+  // One merged file instead of index.json plus twenty-two batch additions.
+  // Regenerate with: python scripts/build-series-catalogue.py
+  const payload=await window.ssStaticData("data/series-catalogue.json");
   seriesCatalog=payload.series||[];
 }
 

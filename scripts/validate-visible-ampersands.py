@@ -56,6 +56,7 @@ production_json=[]
 for p in [
     Path('data/movies.json'),
     Path('data/movies-additions-20260830.json'),
+    Path('data/series-catalogue.json'),
     Path('data/series/index.json'),
     Path('data/series/index-additions.json')
 ]:

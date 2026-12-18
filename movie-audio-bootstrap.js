@@ -31,9 +31,9 @@
   }
 
   async function loadManifest(){
-    const response=await fetch(`data/audio_manifest.json?v=${Date.now()}`,{cache:"no-store"});
-    if(!response.ok) throw new Error(`Could not load movie audio metadata (${response.status}).`);
-    const payload=await response.json();
+    // Shared, cacheable loader: audio-metadata-base.js asks for the same file and
+    // now reuses this request instead of making a second one.
+    const payload=await window.ssStaticData("data/audio_manifest.json");
     const map=new Map((payload.movies||[]).map(entry=>[entry.id,entry.audio]));
     map.set("source-code-2011",{layouts:["15.1"],lossless:true,quality:"24-bit"});
     return map;

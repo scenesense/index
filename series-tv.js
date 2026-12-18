@@ -477,11 +477,29 @@ function renderActiveTvView(){
 
 async function hydrateTvSeriesScores(){
   for(let tries=0;tries<80&&!seriesCatalog.length;tries++) await new Promise(resolve=>setTimeout(resolve,50));
-  for(const series of seriesCatalog){
-    if(!series.seasons?.length) continue;
+
+  // Work on several series at once. The old version awaited one whole series before starting
+  // the next, so ninety-three series meant ninety-three sequential round trips.
+  // Skip series that hold no saved ratings at all: their season files cannot change a
+  // score, and fetching them cost 359 requests per page view. A missing flag counts as
+  // "hydrate", so an out-of-date catalogue falls back to the old behaviour instead of
+  // silently hiding scores.
+  const pending=seriesCatalog.filter(series=>series.seasons?.length && series.hasRatings!==false);
+  const hydrateOne=async series=>{
     await Promise.all(series.seasons.map(season=>loadTvSeasonData(series.id,season.number).catch(()=>null)));
     tvUpdateSeriesAggregate(series);
-  }
+  };
+  const concurrency=Math.min(8,pending.length);
+  let next=0;
+  const worker=async()=>{
+    while(next<pending.length){
+      const series=pending[next];
+      next+=1;
+      await hydrateOne(series);
+    }
+  };
+  await Promise.all(Array.from({length:concurrency},()=>worker()));
+
   renderLibrary();
   if(activeSeriesId&&activeTvSeasonNumber==null){
     const series=seriesById(activeSeriesId);

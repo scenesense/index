@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b12">
   <title>SceneSense — Movie Quality Index</title>
+  <script>
+  // Bump this when rarely-changing data files change, so caches pick up the new copy:
+  // data/series-catalogue.json, data/exact_runtimes_manifest.json, data/audio_manifest.json.
+  // Scoring data (movies.json, season files) is deliberately left uncached and always fresh.
+  window.SS_DATA_V = "20261218-1";
+  // Fetch a static data file once per page load and share the result.
+  // Cacheable by default; the version query is the invalidation lever.
+  window.ssStaticData = (function(){
+    const inflight = {};
+    return function(path){
+      if(!inflight[path]){
+        inflight[path] = fetch(`${path}?v=${window.SS_DATA_V}`).then(response=>{
+          if(!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+          return response.json();
+        });
+      }
+      return inflight[path];
+    };
+  })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
