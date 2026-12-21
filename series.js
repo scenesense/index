@@ -262,11 +262,14 @@ function setLibraryStatus(movieCount,seriesCount){
 async function loadSeriesCatalog(){
   // One merged file instead of index.json plus twenty-two batch additions.
   // Regenerate with: python scripts/build-series-catalogue.py
-  const payload=await window.ssStaticData("data/series-catalogue.json");
+  // A first TV score changes the catalogue in the same commit as its season.
+  const response=await fetch(`data/series-catalogue.json?v=${Date.now()}`,{cache:"no-store"});
+  if(!response.ok) throw new Error(`Could not load series catalogue (${response.status}).`);
+  const payload=await response.json();
   seriesCatalog=payload.series||[];
 }
 
-(async function initSeriesLibrary(){
+const seriesCatalogReady=(async function initSeriesLibrary(){
   injectSeriesStyles();
   ensureMediaFilter();
   ensureSeriesView();

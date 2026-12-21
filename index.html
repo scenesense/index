@@ -7,8 +7,8 @@
   <title>SceneSense — Movie Quality Index</title>
   <script>
   // Bump this when rarely-changing data files change, so caches pick up the new copy:
-  // data/series-catalogue.json, data/exact_runtimes_manifest.json, data/audio_manifest.json.
-  // Scoring data (movies.json, season files) is deliberately left uncached and always fresh.
+  // data/exact_runtimes_manifest.json, data/audio_manifest.json.
+  // Scoring data (movies, series catalogue and seasons) bypasses this cache.
   window.SS_DATA_V = "20261218-1";
   // Fetch a static data file once per page load and share the result.
   // Cacheable by default; the version query is the invalidation lever.

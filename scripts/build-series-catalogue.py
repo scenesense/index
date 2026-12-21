@@ -13,9 +13,8 @@ Usage:
     python scripts/build-series-catalogue.py            write the merged file
     python scripts/build-series-catalogue.py --check    verify it matches sources
 
---check separates two kinds of drift. Membership, order and source fields must
-match or the build fails. The hasRatings flag only warns, because it changes
-every time an episode is scored and should never redden the build on its own.
+--check fails for missing series, changed details, or a rating that the
+library would skip. An extra true flag only costs a few requests.
 """
 
 import json
@@ -188,8 +187,15 @@ def main():
         )
         return 1
 
-    # Soft check: the rating flag drifts whenever an episode is scored.
+    # A false negative hides scores. A false positive just loads an empty season.
     committed_flags, expected_flags = flag_map(committed), flag_map(ordered)
+    hidden = [sid for sid, rated in expected_flags.items() if rated and not committed_flags.get(sid)]
+    if hidden:
+        print(
+            "SERIES CATALOGUE CHECK FAILED: saved ratings require hasRatings=true for "
+            + ", ".join(hidden) + ". Run python scripts/build-series-catalogue.py."
+        )
+        return 1
     stale = [series_id for series_id in expected_flags if committed_flags.get(series_id) != expected_flags[series_id]]
     rated = sum(1 for entry in ordered if entry["hasRatings"])
     if stale:

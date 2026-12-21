@@ -2,6 +2,7 @@ const TV_SERIES_DATA_ROOT = "data/series";
 const tvSeasonCache = new Map();
 const tvSeasonSaved = new Map();
 const tvDirtySeasons = new Set();
+const tvSavingSeasons = new Set();
 let activeTvSeasonNumber = null;
 let activeTvEpisodeId = null;
 
@@ -67,6 +68,8 @@ async function loadTvSeasonData(seriesId,seasonNumber){
   const response=await fetch(`${tvSeasonPath(seriesId,seasonNumber)}?v=${Date.now()}`,{cache:"no-store"});
   if(!response.ok) throw new Error(`Could not load Season ${String(seasonNumber).padStart(2,"0")} (${response.status}).`);
   const data=await response.json();
+  // Opening a season can race the library's background request for it.
+  if(tvSeasonCache.has(key)) return tvSeasonCache.get(key);
   data.seasonRatings ||= {};
   (data.episodes||[]).forEach(ep=>ep.ratings ||= {});
   tvSeasonCache.set(key,data);
@@ -295,6 +298,7 @@ function renderTvSeason(series,seasonData){
 
   const categoryHolder=document.getElementById("tvSeasonCategories");
   tvBindRatingRows(categoryHolder,(categoryKey,itemKey,value)=>{
+    if(tvSavingSeasons.has(tvSeasonKey(series.id,seasonData.season))) return;
     seasonData.seasonRatings ||= {};
     seasonData.seasonRatings[categoryKey] ||= {};
     if(value==null) delete seasonData.seasonRatings[categoryKey][itemKey];
@@ -351,6 +355,7 @@ function renderTvEpisode(series,seasonData,episode){
 
   const categoryHolder=document.getElementById("tvEpisodeCategories");
   tvBindRatingRows(categoryHolder,(categoryKey,itemKey,value)=>{
+    if(tvSavingSeasons.has(tvSeasonKey(series.id,seasonData.season))) return;
     episode.ratings ||= {};
     episode.ratings[categoryKey] ||= {};
     if(value==null) delete episode.ratings[categoryKey][itemKey];
@@ -369,10 +374,36 @@ function renderTvError(series,error){
   if(body) body.innerHTML=`<div class="tvError">${escapeHtml(error?.message||"Could not load television data.")}</div>`;
 }
 
+async function tvGitHub(path,headers,method="GET",payload){
+  const response=await fetch(`https://api.github.com/repos/${REPO}/${path}`,{
+    method,cache:"no-store",headers:payload?{...headers,"Content-Type":"application/json"}:headers,
+    body:payload?JSON.stringify(payload):undefined
+  });
+  if(!response.ok){
+    const detail=await response.json().catch(()=>({}));
+    throw new Error(`GitHub save failed (${response.status}). ${detail.message||"Please retry."}`);
+  }
+  return response.json();
+}
+
+// Publish the discovery flag and first ratings together. A concurrent push causes
+// the non-forced ref update to fail, leaving the local edits available for retry.
+async function publishFirstTvScore(headers,head,message,files){
+  const tree=await tvGitHub("git/trees",headers,"POST",{
+    base_tree:head.commit.tree.sha,
+    tree:files.map(({path,content})=>({path,content,type:"blob",mode:"100644"}))
+  });
+  const commit=await tvGitHub("git/commits",headers,"POST",{
+    message,tree:tree.sha,parents:[head.sha]
+  });
+  await tvGitHub(`git/refs/heads/${encodeURIComponent(BRANCH)}`,headers,"PATCH",{sha:commit.sha,force:false});
+}
+
 async function saveTvSeason(series,seasonData){
   if(!adminToken) return;
   const key=tvSeasonKey(series.id,seasonData.season);
-  if(!tvDirtySeasons.has(key)) return;
+  if(!tvDirtySeasons.has(key)||tvSavingSeasons.has(key)) return;
+  tvSavingSeasons.add(key);
   const btn=document.getElementById("tvSaveBtn");
   const status=document.getElementById("tvSaveStatus");
   if(btn) btn.disabled=true;
@@ -396,9 +427,14 @@ async function saveTvSeason(series,seasonData){
       "X-GitHub-Api-Version":"2022-11-28"
     };
     const path=tvSeasonPath(series.id,seasonData.season);
-    const metaRes=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${encodeURIComponent(BRANCH)}`,{headers,cache:"no-store"});
-    if(!metaRes.ok) throw new Error(`Could not read current season data (${metaRes.status}).`);
-    const meta=await metaRes.json();
+    const cataloguePath="data/series-catalogue.json";
+    const head=await tvGitHub(`commits/${encodeURIComponent(BRANCH)}`,headers);
+    const [meta,catalogueMeta]=await Promise.all([path,cataloguePath].map(file=>
+      tvGitHub(`contents/${file}?ref=${head.sha}`,headers)
+    ));
+    const catalogue=JSON.parse(base64ToUtf8(catalogueMeta.content));
+    const entry=catalogue.series.find(item=>item.id===series.id);
+    if(!entry) throw new Error("Series missing from the current catalogue. Check the catalogue before saving.");
     const remote=JSON.parse(base64ToUtf8(meta.content));
     remote.seasonRatings ||= {};
     remote.episodes ||= [];
@@ -407,26 +443,24 @@ async function saveTvSeason(series,seasonData){
     changedEpisodeIds.forEach(id=>{
       const localEp=seasonData.episodes.find(ep=>ep.id===id);
       const remoteEp=remote.episodes.find(ep=>ep.id===id);
-      if(localEp&&remoteEp) remoteEp.ratings=deepClone(localEp.ratings||{});
+      if(!remoteEp) throw new Error("Episode missing from the current season. Check the season before saving.");
+      remoteEp.ratings=deepClone(localEp.ratings||{});
     });
 
-    const payload={
-      message:`Update ${series.title} Season ${seasonData.season} scores`,
-      content:utf8ToBase64(JSON.stringify(remote,null,2)+"\n"),
-      sha:meta.sha,
-      branch:BRANCH
-    };
-    const saveRes=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`,{
-      method:"PUT",
-      headers:{...headers,"Content-Type":"application/json"},
-      body:JSON.stringify(payload)
-    });
-    if(!saveRes.ok){
-      let detail="";
-      try{ detail=(await saveRes.json()).message||""; }catch{}
-      throw new Error(`GitHub save failed (${saveRes.status})${detail?`: ${detail}`:""}`);
+    const message=`Update ${series.title} Season ${seasonData.season} scores`;
+    const content=JSON.stringify(remote,null,2)+"\n";
+    if(entry.hasRatings!==true){
+      entry.hasRatings=true;
+      await publishFirstTvScore(headers,head,message,[
+        {path,content},{path:cataloguePath,content:JSON.stringify(catalogue)+"\n"}
+      ]);
+    }else{
+      await tvGitHub(`contents/${path}`,headers,"PUT",{
+        message,content:utf8ToBase64(content),sha:meta.sha,branch:BRANCH
+      });
     }
 
+    series.hasRatings=true;
     tvSeasonCache.set(key,remote);
     tvSeasonSaved.set(key,deepClone(remote));
     tvDirtySeasons.delete(key);
@@ -441,11 +475,14 @@ async function saveTvSeason(series,seasonData){
     if(currentStatus) currentStatus.textContent=err.message||"Save failed.";
     const currentBtn=document.getElementById("tvSaveBtn");
     if(currentBtn) currentBtn.disabled=false;
+  }finally{
+    tvSavingSeasons.delete(key);
   }
 }
 
 function revertTvSeason(series,seasonNumber){
   const key=tvSeasonKey(series.id,seasonNumber);
+  if(tvSavingSeasons.has(key)) return;
   const saved=tvSeasonSaved.get(key);
   if(!saved) return;
   const episodeId=activeTvEpisodeId;
@@ -476,14 +513,11 @@ function renderActiveTvView(){
 }
 
 async function hydrateTvSeriesScores(){
-  for(let tries=0;tries<80&&!seriesCatalog.length;tries++) await new Promise(resolve=>setTimeout(resolve,50));
+  // Wait even on slow connections. Older cached copies of series.js lack this promise.
+  if(typeof seriesCatalogReady!=="undefined") await seriesCatalogReady;
+  else for(let tries=0;tries<80&&!seriesCatalog.length;tries++) await new Promise(resolve=>setTimeout(resolve,50));
 
-  // Work on several series at once. The old version awaited one whole series before starting
-  // the next, so ninety-three series meant ninety-three sequential round trips.
-  // Skip series that hold no saved ratings at all: their season files cannot change a
-  // score, and fetching them cost 359 requests per page view. A missing flag counts as
-  // "hydrate", so an out-of-date catalogue falls back to the old behaviour instead of
-  // silently hiding scores.
+  // Only an explicit false skips the season requests.
   const pending=seriesCatalog.filter(series=>series.seasons?.length && series.hasRatings!==false);
   const hydrateOne=async series=>{
     await Promise.all(series.seasons.map(season=>loadTvSeasonData(series.id,season.number).catch(()=>null)));

@@ -23,7 +23,7 @@ Before every repository edit:
 5. Re-fetch the edited file after the commit when the change is important.
 6. For `data/movies.json`, preserve all newer ratings and fields. Never overwrite it from a stale local/chat copy.
 7. **Global visible-text rule: the ampersand character (U+0026) is forbidden everywhere the site can display text. Write `and` instead, including when importing or matching titles from external databases. Run `python scripts/validate-visible-ampersands.py` before committing content changes.**
-8. **Static reads are cached.** `data/series-catalogue.json`, `data/exact_runtimes_manifest.json` and `data/audio_manifest.json` are fetched through `window.ssStaticData()` in `index.html` under the version tag `window.SS_DATA_V`. Change one of those files and you bump `SS_DATA_V` in the same commit, otherwise visitors keep the cached copy for up to ten minutes. Files the browser writes (`data/movies.json`, `data/movies-additions-20260830.json`, series season and meta files) deliberately bypass that cache and never need a bump.
+8. **Static reads are cached.** `data/exact_runtimes_manifest.json` and `data/audio_manifest.json` use `window.ssStaticData()` in `index.html`. Bump `window.SS_DATA_V` when changing either file. The series catalogue, seasons, movie scores and supplemental movies bypass that cache.
 
 The GitHub connector is the normal way to work on this repo. Do not tell the user the repository is inaccessible merely because one particular write route fails. Try the appropriate GitHub-native action instead.
 
@@ -158,7 +158,9 @@ The batch files remain the historical record of each import; this file is the th
 python scripts/build-series-catalogue.py
 ```
 
-CI runs `python scripts/build-series-catalogue.py --check` on every push. A series that is missing, added, reordered, or whose details changed **fails** the build. A stale `hasRatings` flag only **warns**, because it moves every time an episode is scored, and a series without the flag is hydrated anyway, so an out-of-date flag can never hide a score.
+On the first TV save, `series-tv.js` commits the season and its `hasRatings: true` catalogue flag together using the GitHub Git API. Later saves update only the season. The library reads the catalogue fresh on each visit and skips seasons only for series explicitly marked false. Clearing the last rating may leave the flag true until the next rebuild.
+
+CI runs `python scripts/build-series-catalogue.py --check` on every push. It rejects catalogue mismatches and saved ratings without a true flag. An extra true flag only warns. When editing season ratings outside the site, rebuild the catalogue and include it in the same commit.
 
 ### `assets/posters/`
 
