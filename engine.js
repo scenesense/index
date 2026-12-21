@@ -180,7 +180,6 @@ function closeMovie(){
 function renderMovie(){
   const movie = movieById(activeMovieId);
   if(!movie) return;
-  document.body.classList.toggle("admin", !!adminToken);
   $("overallScore").textContent = scoreText(overallScore(movie));
   $("progressText").textContent = `${ratedCount(movie)} / 75 rated`;
   $("modeNotice").textContent = adminToken ? "Scoring unlocked · changes stay private until Save." : "Scores are read-only.";
@@ -291,23 +290,29 @@ async function validateToken(token){
   return true;
 }
 
+// Both movie and TV star controls use the same scoring state, even when
+// access is restored before the first title opens.
+function setScoringAccess(token){
+  adminToken=token;
+  document.body.classList.toggle("admin", !!token);
+  $("adminBtn").textContent=token ? "Lock scoring" : "Unlock scoring";
+  if(activeMovieId) renderMovie();
+  document.dispatchEvent(new Event("scenesense:scoringchange"));
+}
+
 async function unlock(token){
   await validateToken(token);
   // Persist only in this browser; no credentials are written into repository files.
   localStorage.setItem(ADMIN_TOKEN_KEY,token);
   sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-  adminToken=token;
-  $("adminBtn").textContent="Lock scoring";
   $("adminDialog").close();
-  renderMovie();
+  setScoringAccess(token);
 }
 
 function lock(){
-  adminToken="";
   localStorage.removeItem(ADMIN_TOKEN_KEY);
   sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-  $("adminBtn").textContent="Unlock scoring";
-  if(activeMovieId) renderMovie();
+  setScoringAccess("");
 }
 
 async function saveData(){
@@ -409,10 +414,8 @@ $("adminBtn").addEventListener("click",()=> adminToken ? lock() : showAdminDialo
 // If another tab locks scoring, immediately lock this tab as well.
 window.addEventListener("storage",event=>{
   if(event.key===ADMIN_TOKEN_KEY && event.newValue===null && adminToken){
-    adminToken="";
     sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-    $("adminBtn").textContent="Unlock scoring";
-    if(activeMovieId) renderMovie();
+    setScoringAccess("");
   }
 });
 
@@ -458,9 +461,7 @@ window.addEventListener("beforeunload",e=>{
         // Migrate any surviving session-only token to persistent browser storage.
         localStorage.setItem(ADMIN_TOKEN_KEY,stored);
         sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-        adminToken=stored;
-        $("adminBtn").textContent="Lock scoring";
-        if(activeMovieId) renderMovie();
+        setScoringAccess(stored);
       }catch(error){
         // A temporary network or GitHub failure must not erase a saved token.
         console.warn("SceneSense could not restore scoring access:",error);

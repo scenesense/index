@@ -541,16 +541,9 @@ async function hydrateTvSeriesScores(){
   }
 }
 
-const tvBaseUnlock=unlock;
-unlock=async function(token){
-  await tvBaseUnlock(token);
+document.addEventListener("scenesense:scoringchange",()=>{
   if(activeSeriesId) renderActiveTvView();
-};
-const tvBaseLock=lock;
-lock=function(){
-  tvBaseLock();
-  if(activeSeriesId) renderActiveTvView();
-};
+});
 
 window.addEventListener("beforeunload",event=>{
   if(!tvDirtySeasons.size) return;
