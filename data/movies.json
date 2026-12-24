@@ -3784,7 +3784,7 @@
       "ratings": {
         "writing": {
           "storyQuality": 4,
-          "storyLogic": 2,
+          "storyLogic": 3,
           "development": 4,
           "construction": 4,
           "dialogue": 3
@@ -3885,7 +3885,7 @@
           "viewerRespect": 4,
           "restraint": 2,
           "degradation": 4,
-          "cohesion": 2
+          "cohesion": 3
         }
       },
       "audio": {
