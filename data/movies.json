@@ -3756,6 +3756,144 @@
         "lossless": true,
         "quality": "24-bit"
       }
+    },
+    {
+      "id": "just-in-time-for-christmas-2015",
+      "title": "Just in Time for Christmas",
+      "year": 2015,
+      "runtimeMinutes": 97,
+      "runtimeSeconds": 5793,
+      "runtimeExact": "01:36:33",
+      "version": "Television Movie",
+      "tmdbId": 363486,
+      "poster": "https://m.media-amazon.com/images/M/MV5BMWU1MDM3ZjUtNTE3MS00MmI0LWE2ZTMtN2IyYzU4NDVhNzk4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+      "description": "Psychology professor Lindsay Rogers is offered her dream academic job just as longtime boyfriend Jason proposes marriage. Unable to choose between leaving home and building a life with him, Lindsay meets a mysterious coachman who carries her three years into the future, where she can see what one version of that decision actually costs.",
+      "actors": [
+        "Eloise Mumford",
+        "Michael Stahl-David",
+        "Christopher Lloyd",
+        "William Shatner",
+        "Tess Atkins"
+      ],
+      "genres": [
+        "Romance",
+        "Christmas",
+        "Fantasy",
+        "Drama"
+      ],
+      "ratings": {
+        "writing": {
+          "storyQuality": 4,
+          "storyLogic": 2,
+          "development": 4,
+          "construction": 4,
+          "dialogue": 3
+        },
+        "character": {
+          "characterDepth": 3,
+          "drive": 4,
+          "consistency": 4,
+          "practicalIntelligence": 3,
+          "maturity": 4
+        },
+        "realism": {
+          "humanRealism": 4,
+          "realityGrounding": 4,
+          "practicalRealism": 1,
+          "technicalRealism": 1,
+          "physicalRealism": 1
+        },
+        "casting": {
+          "functionalFit": 5,
+          "roleFit": 4,
+          "aesthetics": 5,
+          "magnetism": 5,
+          "ensembleFit": 5
+        },
+        "performance": {
+          "characterization": 5,
+          "emotionalLife": 5,
+          "delivery": 5,
+          "physicalPerformance": 3,
+          "performanceControl": 5
+        },
+        "chemistry": {
+          "connection": 5,
+          "flow": 4,
+          "relationshipDepth": 3,
+          "relationshipGrowth": 3,
+          "relationshipCharge": 2
+        },
+        "direction": {
+          "staging": 3,
+          "actorDirection": 4,
+          "tone": 5,
+          "action": 4,
+          "directorialControl": 3
+        },
+        "editing": {
+          "pacing": 4,
+          "rhythm": 5,
+          "cutting": 3,
+          "clarity": 4,
+          "restraint": 4
+        },
+        "visuals": {
+          "photography": 5,
+          "imageDesign": 4,
+          "imageQuality": 4,
+          "visualEffects": 2,
+          "visualBeauty": 4
+        },
+        "world": {
+          "worldDepth": 2,
+          "place": 3,
+          "productionDesign": 4,
+          "effectsRealization": 1,
+          "designRestraint": 2
+        },
+        "sound": {
+          "soundQuality": 2,
+          "dialogue": 2,
+          "soundscape": 3,
+          "spatialSound": 2,
+          "mixing": 3
+        },
+        "music": {
+          "musicQuality": 4,
+          "execution": 3,
+          "musicalIdentity": 2,
+          "sceneFit": 4,
+          "scoreControl": 2
+        },
+        "creativity": {
+          "originality": 5,
+          "ingenuity": 4,
+          "ideaGrowth": 3,
+          "filmicInvention": 4,
+          "resourcefulness": 5
+        },
+        "morality": {
+          "humanValues": 5,
+          "relationshipEthics": 5,
+          "responsibility": 5,
+          "moralOpposition": 3,
+          "ethicalFraming": 5
+        },
+        "integrity": {
+          "independence": 4,
+          "viewerRespect": 4,
+          "restraint": 2,
+          "degradation": 4,
+          "cohesion": 2
+        }
+      },
+      "audio": {
+        "layouts": [
+          "5.1"
+        ],
+        "lossless": false
+      }
     }
   ]
 }
